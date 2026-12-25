@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pollos Pampeño | Pollo broaster, rico hasta el codo</title>
+  <meta name="description" content="Pollo broaster crocante en Santa Cruz y Cochabamba. Mirá el menú, las promos y pedí por WhatsApp con ayuda de Pampe.">
+  <meta name="theme-color" content="#ffc800">
+  <meta property="og:title" content="Pollos Pampeño">
+  <meta property="og:description" content="Rico hasta el codo. Pedí tu pollo broaster.">
+  <meta property="og:image" content="assets/img/plato-pampeno.webp">
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="preload" href="assets/fonts/lilita.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#menu">Ir al menú</a>
+
+  <header class="top">
+    <a href="#inicio" class="brand"><img src="assets/img/logo.webp" alt="Pollos Pampeño" width="900" height="760"></a>
+    <nav aria-label="Principal">
+      <a href="#promos">Promos</a>
+      <a href="#menu">Menú</a>
+      <a href="#casa">Nuestra casa</a>
+      <a href="#sucursales">Sucursales</a>
+    </nav>
+    <button type="button" class="btn btn--red cartbtn" data-open-cart>Mi pedido <b data-count hidden>0</b></button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero__copy">
+        <h1>Rico hasta <span>el codo.</span></h1>
+        <p>Pollo broaster crocante, papas y arroz de yapa. En Santa Cruz y Cochabamba.</p>
+        <div class="row">
+          <a class="btn btn--yellow btn--big" href="#menu">Pedir ahora</a>
+          <button type="button" class="btn btn--line btn--big" data-open-pampe>Pedir con Pampe AI</button>
+        </div>
+      </div>
+      <img class="hero__cook" src="assets/img/cocinero.webp" alt="Cocinero Pampeño sirviendo dos platos" width="720" height="960">
+      <figure class="hero__reel">
+        <video id="reel" muted loop playsinline preload="metadata" poster="assets/video/cocina-poster.jpg" width="540" height="960" aria-label="Pollo broaster, hamburguesas y el local lleno">
+          <source src="assets/video/cocina.mp4" type="video/mp4">
+        </video>
+        <button type="button" id="reel-toggle" class="reel-toggle">Ver video</button>
+        <p class="sticker">desde <strong>14 Bs*</strong></p>
+      </figure>
+    </section>
+    <div class="pampa" aria-hidden="true"></div>
+
+    <section class="promos" id="promos">
+      <h2>Promos que vuelan</h2>
+      <div class="promo-list" id="promo-list"></div>
+    </section>
+
+    <section class="menu" id="menu">
+      <h2>El menú</h2>
+      <div class="tabs" id="tabs" role="group" aria-label="Categorías del menú"></div>
+      <div class="dishes" id="dishes"></div>
+      <p class="fine">Precios en bolivianos. Los marcados con * son referenciales y se confirman por WhatsApp.</p>
+    </section>
+
+    <section class="house" id="casa">
+      <img class="house__building" src="assets/img/casa-propia.webp" alt="Diseño de la nueva sucursal propia Pampeño" loading="lazy" width="576" height="800">
+      <div class="house__copy">
+        <h2>Ocho años para tener casa propia</h2>
+        <blockquote>
+          <p>“Nos costó 8 años poder lograr que nuestra empresa tenga su propia casa. Hoy, esta sucursal ya no pagará más alquiler, y eso nos llena de orgullo.”</p>
+          <cite>Pampeño, en TikTok</cite>
+        </blockquote>
+        <p>Muy pronto ahí: pollos ahumados, ensalada buffet gratis y auto pollo para que no te bajes.</p>
+        <a class="btn btn--yellow" href="https://www.tiktok.com/@pollo_el_pampe" target="_blank" rel="noopener">Ver la historia en TikTok</a>
+      </div>
+    </section>
+
+    <section class="wall" aria-labelledby="wall-title">
+      <h2 id="wall-title">Así se vive el Pampe</h2>
+      <div class="wall__grid">
+        <figure><img src="assets/img/salon-lleno.webp" alt="Mesa llena de platos y clientes en el local" loading="lazy" width="576" height="720"><figcaption>Fila, bandejas y hambre</figcaption></figure>
+        <figure><img src="assets/img/presas-olla.webp" alt="Presas broaster recién salidas del aceite" loading="lazy" width="576" height="590"><figcaption>Recién salidas del aceite</figcaption></figure>
+        <figure><img src="assets/img/rico.webp" alt="Probando una presa junto al río" loading="lazy" width="576" height="720"><figcaption>Hasta a leña, junto al río</figcaption></figure>
+        <figure><img src="assets/img/salon-neon.webp" alt="Diseño del salón con el logo de neón" loading="lazy" width="576" height="720"><figcaption>El salón nuevo</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="branches" id="sucursales">
+      <h2>Vení a llenar el buche</h2>
+      <ul id="branch-list"></ul>
+      <p class="fine">Horarios y cobertura de delivery: <a data-whatsapp target="_blank" rel="noopener">preguntá por WhatsApp</a>.</p>
+    </section>
+  </main>
+
+  <div class="pampa" aria-hidden="true"></div>
+  <footer>
+    <img src="assets/img/logo.webp" alt="" width="900" height="760" loading="lazy">
+    <p>Rico hasta el codo.</p>
+    <div class="row">
+      <a href="https://www.tiktok.com/@pollo_el_pampe" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/pollo_pampeno_/" target="_blank" rel="noopener">Instagram</a>
+      <a data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <button type="button" class="btn btn--red" data-open-cart>Mi pedido <b data-count hidden>0</b> <span id="dock-total"></span></button>
+    <button type="button" class="fab" data-open-pampe aria-haspopup="dialog">
+      <img src="assets/img/icon.png" alt="" width="44" height="44"><span>Pampe AI</span>
+    </button>
+  </div>
+
+  <aside class="pampe" id="pampe" role="dialog" aria-labelledby="pampe-title" hidden>
+    <div class="pampe__head">
+      <img src="assets/img/icon.png" alt="" width="44" height="44">
+      <div><h2 id="pampe-title">Pampe AI</h2><p>Recepcionista virtual</p></div>
+      <button type="button" id="pampe-close" class="close">Cerrar</button>
+    </div>
+    <div class="pampe__log" id="chat-log" aria-live="polite"></div>
+    <div class="pampe__chips" id="chips"></div>
+    <form class="pampe__form" id="chat-form">
+      <label class="sr" for="chat-input">Escribile a Pampe</label>
+      <input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ej: 2 económicos y una gaseosa">
+      <button type="submit" class="btn btn--red">Enviar</button>
+    </form>
+  </aside>
+
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart__inner">
+      <div class="cart__head"><h2 id="cart-title">Mi pedido</h2><button type="button" class="close" id="cart-close">Cerrar</button></div>
+      <ul id="cart-lines"></ul>
+      <p class="sum" id="cart-delivery" hidden>Delivery <span></span></p>
+      <p class="sum sum--total">Total <span id="cart-total">0 Bs</span></p>
+      <p class="fine" id="cart-note" hidden>Incluye precios referenciales. El local confirma el total.</p>
+      <form id="checkout" novalidate>
+        <label>Sucursal<select name="branch"><option value="">Elegí una</option></select></label>
+        <label>Entrega<select name="mode"><option value="">Elegí cómo</option></select></label>
+        <label>Nombre<input name="name" autocomplete="name" maxlength="80"></label>
+        <label id="address-field" hidden>Dirección y referencia<input name="address" autocomplete="street-address" maxlength="140"></label>
+        <label>Pago<select name="payment"><option value="">Elegí cómo</option></select></label>
+        <label>Notas para la cocina (opcional)<input name="notes" maxlength="140"></label>
+        <p class="error" id="form-error" role="alert"></p>
+        <div class="cart__submit"><button type="submit" class="btn btn--green btn--big">Enviar por WhatsApp</button></div>
+        <p class="fine">Se abre WhatsApp con tu pedido escrito. Envialo y esperá la confirmación.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><p class="noscript">Activá JavaScript para pedir en línea, o escribinos a <a href="https://wa.me/59167792464">WhatsApp</a>.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
