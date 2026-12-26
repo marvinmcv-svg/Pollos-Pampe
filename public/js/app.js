@@ -172,6 +172,39 @@ $$("[data-open-cart]").forEach((b) => b.addEventListener("click", () => { syncFo
 $("#cart-close").addEventListener("click", () => drawer.close());
 drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.close(); });
 
+// ---------- hero: how hungry are you ----------
+const LEVELS = [
+  { label: "Poquita", items: { economico: 1 } },
+  { label: "Harta", items: { plato: 1 } },
+  { label: "Hasta el codo", items: { plato: 2, "soda-familiar": 1 }, name: "Para compartir (o no)",
+    desc: "Dos Platos Pampeño y una gaseosa familiar." },
+];
+let level = 1;
+
+function renderHunger() {
+  const deal = LEVELS[level];
+  const items = Object.entries(deal.items).map(([id, qty]) => ({ item: findItem(id), qty }));
+  $("#plate").dataset.level = level;
+  $("#deal-name").textContent = deal.name || items[0].item.name;
+  $("#deal-desc").textContent = deal.desc || items[0].item.desc;
+  $("#deal-price").textContent = items.reduce((sum, l) => sum + l.item.price * l.qty, 0);
+  $$("#levels button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === level)));
+}
+
+$("#levels").append(...LEVELS.map((l, i) =>
+  el("button", { type: "button", onclick: () => { level = i; renderHunger(); } }, l.label)));
+$("#deal-add").addEventListener("click", () => {
+  for (const [id, qty] of Object.entries(LEVELS[level].items)) {
+    const res = addItem(cart, id, qty);
+    if (!res.ok) return toast(res.error);
+    cart = res.cart;
+  }
+  commit();
+  syncForm();
+  drawer.showModal();
+});
+renderHunger();
+
 // ---------- Pampe AI ----------
 const panel = $("#pampe");
 const log = $("#chat-log");

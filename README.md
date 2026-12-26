@@ -35,7 +35,7 @@ The default model is `claude-opus-5-6` (override with the `PAMPE_MODEL` variable
 
 Edit `public/js/data.js` for all of these.
 
-- [ ] **WhatsApp number.** The site uses 67792464 (shown in a brand video). A third-party listing shows 62699266.
+- [x] **WhatsApp number.** 67792464, confirmed by the owner.
 - [ ] **Prices.** Items with `*` are unconfirmed, including the 14 Bs Económico (also in the hero sticker in `index.html`). A July 2026 Friendship Day video showed pollito 10 Bs, pierna y contra 10 Bs, pecho y ala 12 Bs.
 - [ ] **Promos.** 2 cuartos x 40 (Thu, Fri) and Burger 15 (Fri, Sat) come from past videos and may have ended.
 - [ ] **Delivery fee** (5 Bs is a placeholder).
